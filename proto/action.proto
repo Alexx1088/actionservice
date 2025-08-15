@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package action;
+option go_package = "github.com/Alexx1088/actionservice/proto;actionpb";
+
+import "google/api/annotations.proto";
+
+service ActionService {
+  rpc HandleAction(ActionRequest) returns (ActionResponse) {
+    option (google.api.http) = {
+      post: "/v1/action"
+      body: "*"
+    };
+  }
+}
+
+message ActionRequest {
+  string user_id = 1;
+  string action_type = 2;
+  string payload = 3;
+}
+
+message ActionResponse {
+  string status = 1;
+  string message = 2;
+}
